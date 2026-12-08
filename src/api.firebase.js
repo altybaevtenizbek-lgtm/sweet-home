@@ -54,8 +54,9 @@ export async function deleteCake(id) {
 
 // Демо тортторду базага жүктөйт (админ гана жасай алат)
 export async function seedDemo() {
+  const have = new Set((await getDocs(collection(db, 'cakes'))).docs.map((d) => d.id))
   for (const c of SEED_CAKES) {
-    await setDoc(doc(db, 'cakes', c.id), c)
+    if (!have.has(c.id)) await setDoc(doc(db, 'cakes', c.id), c)
   }
   return true
 }

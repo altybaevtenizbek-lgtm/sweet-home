@@ -138,6 +138,7 @@ export function onAuthChange(cb) {
 }
 
 export async function seedDemo() {
-  write(K.cakes, SEED_CAKES)
+  const have = new Set((read(K.cakes, []) || []).map((c) => c.id))
+  write(K.cakes, [...(read(K.cakes, []) || []), ...SEED_CAKES.filter((c) => !have.has(c.id))])
   return true
 }

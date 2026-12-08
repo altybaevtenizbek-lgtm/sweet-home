@@ -150,7 +150,7 @@ export default function Admin() {
                 {t('refresh_photos')}
               </button>
             )}
-            {cakes.length === 0 && (
+            {cakes.length < 40 && (
               <button className="btn ghost" onClick={async () => { await api.seedDemo(); load() }}>
                 {t('seed_demo')}
               </button>

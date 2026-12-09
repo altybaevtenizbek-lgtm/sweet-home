@@ -4,6 +4,7 @@ import { useLang } from '../i18n.jsx'
 import { useApp } from '../context/AppContext.jsx'
 import * as api from '../api.js'
 import { CakeImage } from '../components/CakeCard.jsx'
+import Icon from '../components/Icons.jsx'
 
 // Корзинадагы id'лерди толук торт маалыматы менен бириктирет
 export function useCartItems() {
@@ -28,7 +29,7 @@ export default function Cart() {
     return (
       <div className="container page center">
         <h1>{t('cart')}</h1>
-        <p className="muted">{t('cart_empty')} 🛒</p>
+        <p className="muted">{t('cart_empty')}</p>
         <Link className="btn" to="/catalog">{t('nav_catalog')}</Link>
       </div>
     )
@@ -50,13 +51,13 @@ export default function Cart() {
               <button onClick={() => changeQty(cake.id, qty + 1)}>+</button>
             </div>
             <strong className="cart-sum">{cake.price * qty} {t('som')}</strong>
-            <button className="icon-btn" onClick={() => removeFromCart(cake.id)} aria-label={t('remove')}>🗑</button>
+            <button className="icon-btn" onClick={() => removeFromCart(cake.id)} aria-label={t('remove')}><Icon name="trash" size={18} /></button>
           </div>
         ))}
       </div>
       <div className="cart-total">
         <span>{t('total')}: <strong>{total} {t('som')}</strong></span>
-        <Link to="/checkout" className="btn big">{t('checkout_btn')} →</Link>
+        <Link to="/checkout" className="btn big">{t('checkout_btn')} <Icon name="arrowRight" size={18} /></Link>
       </div>
     </div>
   )

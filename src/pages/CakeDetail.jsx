@@ -5,6 +5,8 @@ import { useApp } from '../context/AppContext.jsx'
 import * as api from '../api.js'
 import { CakeImage } from '../components/CakeCard.jsx'
 import Stars from '../components/Stars.jsx'
+import { isDrink } from '../data/seed.js'
+import Icon from '../components/Icons.jsx'
 
 export default function CakeDetail() {
   const { id } = useParams()
@@ -48,7 +50,7 @@ export default function CakeDetail() {
 
   return (
     <div className="container page">
-      <button className="link-btn" onClick={() => navigate(-1)}>← {t('back')}</button>
+      <button className="link-btn" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> {t('back')}</button>
 
       <div className="detail">
         <CakeImage cake={cake} big />
@@ -58,7 +60,7 @@ export default function CakeDetail() {
             <Stars value={avg} /> {reviews.length ? `${avg.toFixed(1)} (${reviews.length})` : ''}
           </p>
           <p>{loc(cake.desc)}</p>
-          <p className="muted">{t('weight')}: {cake.weight} {t('kg_unit')}</p>
+          {!isDrink(cake) && <p className="muted">{t('weight')}: {cake.weight} {t('kg_unit')}</p>}
           <p className="price big-price">{cake.price} {t('som')}</p>
 
           <div className="row">
@@ -74,10 +76,10 @@ export default function CakeDetail() {
                 notify(t('added'))
               }}
             >
-              🛒 {t('add_cart')}
+              <Icon name="cart" size={18} /> {t('add_cart')}
             </button>
             <button className={`icon-btn fav-inline ${isFav ? 'on' : ''}`} onClick={() => toggleFav(cake.id)}>
-              {isFav ? '♥' : '♡'}
+              <Icon name="heart" size={20} fill={isFav} />
             </button>
           </div>
         </div>

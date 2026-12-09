@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext.jsx'
 import * as api from '../api.js'
 import { useCartItems } from './Cart.jsx'
 import { notifyOrder } from '../services/telegram.js'
+import Icon from '../components/Icons.jsx'
 
 export default function Checkout() {
   const { t } = useLang()
@@ -28,7 +29,7 @@ export default function Checkout() {
   if (done)
     return (
       <div className="container page center">
-        <div className="big-emoji">🎉</div>
+        <div className="success-ico"><Icon name="check" size={40} /></div>
         <h1>{t('order_ok')}</h1>
         <p className="muted">{t('order_ok_text')}</p>
         <Link className="btn" to={user ? '/profile' : '/'}>OK</Link>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang, LANGS } from '../i18n.jsx'
 import * as api from '../api.js'
-import { CATEGORIES, DEMO_IMAGES } from '../data/seed.js'
+import { ALL_CATEGORIES, DEMO_IMAGES } from '../data/seed.js'
 import Stats from '../components/Stats.jsx'
 import { uploadImage, cloudinaryEnabled } from '../services/cloudinary.js'
 
@@ -68,7 +68,7 @@ function CakeForm({ initial, onSave, onClose }) {
         </div>
         <div className="row">
           <select className="input" value={f.category} onChange={set('category')}>
-            {CATEGORIES.map((c) => <option key={c} value={c}>{t(`cat_${c}`)}</option>)}
+            {ALL_CATEGORIES.map((c) => <option key={c} value={c}>{t(`cat_${c}`)}</option>)}
           </select>
           <input className="input" placeholder="Emoji" value={f.emoji} onChange={set('emoji')} />
         </div>

@@ -17,6 +17,7 @@ export const deleteCake = (id) => impl.deleteCake(id)
 export const seedDemo = () => impl.seedDemo()
 
 export const getReviews = (cakeId) => impl.getReviews(cakeId)
+export const getAllReviews = () => impl.getAllReviews()
 export const addReview = (data) => impl.addReview(data)
 export const getRatings = () => impl.getRatings()
 

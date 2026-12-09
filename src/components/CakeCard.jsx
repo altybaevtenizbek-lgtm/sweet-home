@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { useLang } from '../i18n.jsx'
 import Stars from './Stars.jsx'
+import Icon, { catIcon } from './Icons.jsx'
 
 export function CakeImage({ cake, big }) {
   return (
     <div className={`cake-img cat-${cake.category} ${big ? 'big' : ''}`}>
-      {cake.image ? <img src={cake.image} alt="" loading="lazy" /> : <span>{cake.emoji || '🎂'}</span>}
+      {cake.image ? <img src={cake.image} alt="" loading="lazy" /> : <Icon name={catIcon(cake.category)} size={big ? 96 : 44} />}
     </div>
   )
 }
@@ -27,7 +28,7 @@ export default function CakeCard({ cake, rating }) {
         onClick={() => toggleFav(cake.id)}
         aria-label="favorite"
       >
-        {isFav ? '♥' : '♡'}
+        <Icon name="heart" size={18} fill={isFav} />
       </button>
       <div className="card-body">
         <Link to={`/cake/${cake.id}`} className="card-title">

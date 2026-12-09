@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { useLang, LANGS } from '../i18n.jsx'
 import { BRAND } from '../config.js'
+import Icon from './Icons.jsx'
 
 export default function Header() {
   const { t, lang, setLang } = useLang()
@@ -19,10 +20,35 @@ export default function Header() {
     close()
   }
 
-  const links = (
+  const goMore = (e) => {
+    close()
+    e.currentTarget.closest('details')?.removeAttribute('open')
+  }
+
+  const moreLinks = (
+    <>
+      <NavLink to="/about" onClick={goMore}>{t('nav_about')}</NavLink>
+      <NavLink to="/menu" onClick={goMore}>{t('nav_menu')}</NavLink>
+      <NavLink to="/reviews" onClick={goMore}>{t('nav_reviews')}</NavLink>
+      <NavLink to="/custom" onClick={goMore}>{t('nav_custom')}</NavLink>
+      <NavLink to="/delivery" onClick={goMore}>{t('nav_delivery')}</NavLink>
+      <NavLink to="/gallery" onClick={goMore}>{t('nav_gallery')}</NavLink>
+      <NavLink to="/faq" onClick={goMore}>{t('nav_faq')}</NavLink>
+      <NavLink to="/contact" onClick={goMore}>{t('contact')}</NavLink>
+    </>
+  )
+
+  const buildLinks = (mobile) => (
     <>
       <NavLink to="/" end onClick={close}>{t('nav_home')}</NavLink>
       <NavLink to="/catalog" onClick={close}>{t('nav_catalog')}</NavLink>
+      <NavLink to="/drinks" onClick={close}>{t('nav_drinks')}</NavLink>
+      {mobile ? moreLinks : (
+        <details className="more">
+          <summary>{t('nav_more')}</summary>
+          <div className="more-list">{moreLinks}</div>
+        </details>
+      )}
       <NavLink to="/favorites" onClick={close}>{t('nav_favorites')}</NavLink>
       {user?.role === 'admin' && <NavLink to="/admin" onClick={close}>{t('nav_admin')}</NavLink>}
       {user ? (
@@ -45,11 +71,11 @@ export default function Header() {
     <header className="header">
       <div className="container header-in">
         <button className="icon-btn burger" onClick={() => setOpen(!open)} aria-label="menu">
-          {open ? '✕' : '☰'}
+          <Icon name={open ? 'x' : 'menu'} />
         </button>
-        <Link to="/" className="logo" onClick={close}>🎂 {BRAND}</Link>
+        <Link to="/" className="logo" onClick={close}><Icon name="cake" size={24} /> {BRAND}</Link>
 
-        <nav className="nav desktop-only">{links}</nav>
+        <nav className="nav desktop-only">{buildLinks(false)}</nav>
 
         <form className="search desktop-only" onSubmit={search}>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search_ph')} />
@@ -60,13 +86,13 @@ export default function Header() {
             {LANGS.map((l) => <option key={l} value={l}>{l.toUpperCase()}</option>)}
           </select>
           <button className="icon-btn" onClick={toggleTheme} aria-label={t('theme')}>
-            {theme === 'dark' ? '☀️' : '🌙'}
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
           <Link to="/favorites" className="icon-btn badge-wrap" aria-label="favorites">
-            ♡{favs.length > 0 && <span className="badge">{favs.length}</span>}
+            <Icon name="heart" />{favs.length > 0 && <span className="badge">{favs.length}</span>}
           </Link>
           <Link to="/cart" className="icon-btn badge-wrap" aria-label="cart">
-            🛒{cartCount > 0 && <span className="badge">{cartCount}</span>}
+            <Icon name="cart" />{cartCount > 0 && <span className="badge">{cartCount}</span>}
           </Link>
         </div>
       </div>
@@ -76,7 +102,7 @@ export default function Header() {
           <form className="search" onSubmit={search}>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search_ph')} />
           </form>
-          <nav>{links}</nav>
+          <nav>{buildLinks(true)}</nav>
         </div>
       )}
     </header>

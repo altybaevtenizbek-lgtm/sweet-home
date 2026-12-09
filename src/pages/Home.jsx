@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import * as api from '../api.js'
 import CakeCard, { SkeletonGrid } from '../components/CakeCard.jsx'
+import { isDrink, DEMO_IMAGES } from '../data/seed.js'
+import Icon from '../components/Icons.jsx'
 
 export default function Home() {
   const { t } = useLang()
@@ -12,7 +14,7 @@ export default function Home() {
   useEffect(() => {
     Promise.all([api.getCakes(), api.getRatings()]).then(([list, r]) => {
       setRatings(r)
-      setCakes(list)
+      setCakes(list.filter((c) => !isDrink(c)))
     }).catch(() => setCakes([]))
   }, [])
 
@@ -27,16 +29,16 @@ export default function Home() {
           <div>
             <h1>{t('hero_title')}</h1>
             <p>{t('hero_text')}</p>
-            <Link to="/catalog" className="btn big">{t('hero_btn')} →</Link>
+            <Link to="/catalog" className="btn big">{t('hero_btn')} <Icon name="arrowRight" size={18} /></Link>
           </div>
-          <div className="hero-art" aria-hidden="true">🎂</div>
+          <div className="hero-art" aria-hidden="true"><img src={DEMO_IMAGES.c1} alt="" /></div>
         </div>
       </section>
 
       <section className="container page">
         <div className="section-head">
           <h2>{t('popular')}</h2>
-          <Link to="/catalog">{t('view_all')} →</Link>
+          <Link to="/catalog">{t('view_all')} <Icon name="arrowRight" size={16} /></Link>
         </div>
         {popular ? (
           <div className="grid">
@@ -52,7 +54,7 @@ export default function Home() {
         <div className="features">
           {[1, 2, 3].map((n) => (
             <div className="feature" key={n}>
-              <div className="feature-ico">{['🥐', '🌿', '🚚'][n - 1]}</div>
+              <div className="feature-ico"><Icon name={['flame', 'leaf', 'truck'][n - 1]} size={34} /></div>
               <h3>{t(`why${n}_t`)}</h3>
               <p className="muted">{t(`why${n}_d`)}</p>
             </div>

@@ -142,3 +142,6 @@ export async function seedDemo() {
   write(K.cakes, [...(read(K.cakes, []) || []), ...SEED_CAKES.filter((c) => !have.has(c.id))])
   return true
 }
+
+export const getAllReviews = () =>
+  wait(read(K.reviews, []).slice().sort((a, b) => b.createdAt - a.createdAt), 150)

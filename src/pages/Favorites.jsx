@@ -27,7 +27,7 @@ export default function Favorites() {
         <SkeletonGrid n={3} />
       ) : list.length === 0 ? (
         <div className="center">
-          <p className="muted">{t('fav_empty')} ♡</p>
+          <p className="muted">{t('fav_empty')}</p>
           <Link className="btn" to="/catalog">{t('nav_catalog')}</Link>
         </div>
       ) : (

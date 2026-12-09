@@ -27,6 +27,9 @@ export const DEMO_IMAGES = {
 }
 
 export const CATEGORIES = ['birthday', 'wedding', 'chocolate', 'fruit', 'cupcake']
+export const DRINK_CATEGORIES = ['coffee', 'bubble']
+export const ALL_CATEGORIES = [...CATEGORIES, ...DRINK_CATEGORIES]
+export const isDrink = (cake) => DRINK_CATEGORIES.includes(cake?.category)
 
 export const SEED_CAKES = [
   c('c1', 'chocolate', 1800, 1.5, '🍫',
@@ -91,12 +94,34 @@ export const SEED_CAKES = [
   c('c40', 'cupcake', 1500, 0.8, '📦', ['Пончик куту (6)', 'Коробка пончиков (6)', 'Donut Box (6)'], ['6 даана ассорти.', 'Ассорти из 6 штук.', 'Assorted box of 6.'])
 ]
 
+
+// Суусундуктар (кофе жана bubble tea). Сүрөтү жок болсо, эмодзи көрүнөт: сүрөттү админ панелден кошо аласыз.
+const d = (id, category, price, emoji, n, ds) => c(id, category, price, 0.3, emoji, n, ds)
+export const SEED_DRINKS = [
+  d('d1', 'coffee', 90, '☕', ['Эспрессо', 'Эспрессо', 'Espresso'], ['Күчтүү жана жыпар жыттуу кофе.', 'Крепкий ароматный кофе.', 'Strong and aromatic shot of coffee.']),
+  d('d2', 'coffee', 110, '☕', ['Американо', 'Американо', 'Americano'], ['Эспрессо ысык суу менен.', 'Эспрессо с горячей водой.', 'Espresso with hot water.']),
+  d('d3', 'coffee', 140, '☕', ['Капучино', 'Капучино', 'Cappuccino'], ['Эспрессо жана сүт көбүгү.', 'Эспрессо и молочная пенка.', 'Espresso with milk foam.']),
+  d('d4', 'coffee', 150, '🥛', ['Латте', 'Латте', 'Latte'], ['Жумшак кофе, сүт менен.', 'Мягкий кофе с молоком.', 'Smooth coffee with steamed milk.']),
+  d('d5', 'coffee', 160, '🍫', ['Мокко', 'Мокко', 'Mocha'], ['Кофе, шоколад жана сүт.', 'Кофе, шоколад и молоко.', 'Coffee with chocolate and milk.']),
+  d('d6', 'bubble', 180, '🧋', ['Классикалык сүт чай', 'Классический молочный чай', 'Classic Milk Tea'], ['Сүт чай жана тапиока шарлары.', 'Молочный чай с шариками тапиоки.', 'Milk tea with tapioca pearls.']),
+  d('d7', 'bubble', 200, '🧋', ['Таро bubble tea', 'Таро bubble tea', 'Taro Bubble Tea'], ['Таро даамы жана тапиока.', 'Вкус таро и тапиока.', 'Creamy taro with tapioca pearls.']),
+  d('d8', 'bubble', 210, '🍵', ['Матча bubble tea', 'Матча bubble tea', 'Matcha Bubble Tea'], ['Жапон матча жана сүт.', 'Японская матча с молоком.', 'Japanese matcha with milk.']),
+  d('d9', 'bubble', 200, '🥭', ['Манго bubble tea', 'Манго bubble tea', 'Mango Bubble Tea'], ['Манго жана тапиока.', 'Манго и тапиока.', 'Fresh mango with tapioca pearls.']),
+  d('d10', 'bubble', 200, '🍓', ['Кулпунай bubble tea', 'Клубничный bubble tea', 'Strawberry Bubble Tea'], ['Кулпунай жана тапиока.', 'Клубника и тапиока.', 'Strawberry with tapioca pearls.'])
+]
+SEED_CAKES.push(...SEED_DRINKS)
+
 // Pexels (акысыз лицензия)
 const P = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`
 const PEXELS = [6133313, 6363069, 1126359, 6205868, 4722018, 1860209, 31813658, 27305272, 14766327, 2612373,
   5742606, 34952091, 40915800, 40987129, 33898989, 4252560, 14945388, 3913295, 10311447, 36183207,
   4110001, 10891157, 306070, 1546892, 239325, 1346345, 239581, 37220991, 22679361, 34491951]
 PEXELS.forEach((pid, i) => { DEMO_IMAGES['c' + (i + 11)] = P(pid) })
+
+// Суусундуктар: Pexels (акысыз лицензия). Калгандарына сүрөттү админ панелден кошосуз.
+DEMO_IMAGES.d3 = P(4376213) // капучино
+DEMO_IMAGES.d4 = P(4376210) // латте
+DEMO_IMAGES.d6 = P(9090072) // bubble tea
 
 SEED_CAKES.forEach((x) => { x.image = DEMO_IMAGES[x.id] || '' })
 

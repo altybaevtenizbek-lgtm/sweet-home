@@ -164,6 +164,8 @@ img { max-width: 100%; }
 .cat-chocolate { background: linear-gradient(135deg, #a8704f, #5a3422); }
 .cat-wedding { background: linear-gradient(135deg, #fff3e0, #e8d3b5); }
 .cat-fruit { background: linear-gradient(135deg, #ffd9c2, #f2a87a); }
+.cat-coffee { background: linear-gradient(135deg, #c9a27a, #6f4a32); }
+.cat-bubble { background: linear-gradient(135deg, #f6d9e8, #d9b8f0); }
 .cat-cupcake { background: linear-gradient(135deg, #f7e1a8, #e0b45c); }
 .cat-birthday { background: linear-gradient(135deg, #f3d9b8, #e3b98a); }
 .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -291,3 +293,86 @@ img { max-width: 100%; }
 .bar-value { text-align: right; font-weight: 600; }
 .upload-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .upload-preview { width: 70px; height: 70px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+
+/* ---- иконкалар жана тазараак көрүнүш ---- */
+.ico { display: block; flex-shrink: 0; }
+.logo { display: inline-flex; align-items: center; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.link-btn { display: inline-flex; align-items: center; gap: 6px; }
+.fav, .fav-inline { display: grid; place-items: center; }
+.cake-img { color: rgba(255,255,255,.75); }
+.cat-wedding, .cat-birthday, .cat-fruit, .cat-cupcake, .cat-bubble { color: rgba(60,40,30,.55); }
+.hero-art { display: grid; place-items: center; font-size: 1rem; filter: none; }
+.hero-art img { width: 100%; max-width: 440px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.feature-ico { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: var(--surface-2); color: var(--primary); font-size: 1rem; }
+[data-theme='dark'] .feature-ico { color: var(--accent); }
+.success-ico { display: grid; place-items: center; width: 80px; height: 80px; margin: 0 auto 12px; border-radius: 50%; background: var(--primary); color: var(--primary-text); }
+.stars { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
+.stars button { display: grid; place-items: center; }
+.pagination .btn { gap: 6px; }
+
+/* ---- жаңы беттер ---- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; margin-bottom: 32px; }
+.about-grid .lead { font-size: 1.2rem; font-weight: 500; }
+.about-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+.contact-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; color: var(--primary); }
+[data-theme='dark'] .contact-card { color: var(--accent); }
+.contact-card strong, .contact-card span { color: var(--text); }
+.contact-card .muted { color: var(--muted); }
+.faq { max-width: 760px; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+.faq-item summary { cursor: pointer; font-weight: 600; }
+.faq-item p { margin: 10px 0 0; }
+.gallery-grid { columns: 3 240px; column-gap: 14px; margin-top: 18px; }
+.gallery-item { position: relative; display: block; margin-bottom: 14px; break-inside: avoid; border-radius: 14px; overflow: hidden; }
+.gallery-item img { width: 100%; display: block; transition: transform .35s; }
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; color: #fff; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+@media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ---- карточка сүрөтү: ар кандай өлчөмдөгү сүрөттөр картаны созбойт ---- */
+.cake-img { overflow: hidden; min-height: 0; }
+.cake-img img { display: block; }
+
+/* ---- "Дагы" ачылуучу меню ---- */
+.nav { align-items: center; }
+.more { position: relative; }
+.more summary { list-style: none; cursor: pointer; font-weight: 500; color: var(--text); user-select: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.more[open] summary { color: var(--accent); }
+.more-list { position: absolute; top: 140%; left: -12px; z-index: 30; min-width: 190px; display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.more-list a { padding: 9px 12px; border-radius: 10px; white-space: nowrap; }
+.more-list a:hover { background: var(--surface-2); }
+
+/* ---- footer шилтемелер ---- */
+.footer-links { display: grid; grid-template-columns: repeat(2, auto); gap: 6px 28px; margin-top: 8px; justify-content: start; }
+
+/* ---- меню / баа тизмеси ---- */
+.menu-page { max-width: 760px; }
+.menu-group h2 { margin: 28px 0 8px; }
+.menu-row { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; color: var(--text); }
+.menu-row i { flex: 1; border-bottom: 1px dotted var(--border); transform: translateY(-4px); }
+.menu-row:hover span { color: var(--accent); }
+@media print { .header, .footer, .no-print { display: none !important; } }
+
+/* ---- пикирлер ---- */
+.reviews-sum { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.review-card { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.review-card p { margin: 0; }
+
+/* ---- жеткирүү ---- */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.info-card .feature-ico { margin: 0 0 12px; }
+.info-card ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+/* ---- өзгөчө торт ---- */
+.steps { list-style: none; padding: 0; margin: 22px 0; display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+.steps li { display: flex; gap: 14px; align-items: flex-start; }
+.steps p { margin: 4px 0 0; }
+.step-num { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: var(--primary-text); font-weight: 700; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }

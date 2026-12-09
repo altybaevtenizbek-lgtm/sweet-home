@@ -165,3 +165,8 @@ export function onAuthChange(cb) {
     }
   })
 }
+
+export async function getAllReviews() {
+  const snap = await getDocs(collection(db, 'reviews'))
+  return snap.docs.map(withId).sort((a, b) => b.createdAt - a.createdAt)
+}

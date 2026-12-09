@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import * as api from '../api.js'
-import { CATEGORIES } from '../data/seed.js'
+import { CATEGORIES, isDrink } from '../data/seed.js'
 import { PER_PAGE } from '../config.js'
 import CakeCard, { SkeletonGrid } from '../components/CakeCard.jsx'
+import Icon from '../components/Icons.jsx'
 
 export default function Catalog() {
   const { t, loc } = useLang()
@@ -21,7 +22,7 @@ export default function Catalog() {
   useEffect(() => {
     Promise.all([api.getCakes(), api.getRatings()]).then(([list, r]) => {
       setRatings(r)
-      setCakes(list)
+      setCakes(list.filter((c) => !isDrink(c)))
     }).catch(() => setCakes([]))
   }, [])
 
@@ -99,7 +100,7 @@ export default function Catalog() {
       {!cakes ? (
         <SkeletonGrid />
       ) : filtered.length === 0 ? (
-        <p className="center muted big-gap">{t('nothing')} 🍰</p>
+        <p className="center muted big-gap">{t('nothing')}</p>
       ) : (
         <>
           <p className="muted small">{t('found')}: {filtered.length}</p>
@@ -109,11 +110,11 @@ export default function Catalog() {
           {pages > 1 && (
             <div className="pagination">
               <button className="btn ghost" disabled={current <= 1} onClick={() => update({ page: current - 1 })}>
-                ← {t('prev')}
+                <Icon name="arrowLeft" size={16} /> {t('prev')}
               </button>
               <span>{current} / {pages}</span>
               <button className="btn ghost" disabled={current >= pages} onClick={() => update({ page: current + 1 })}>
-                {t('next')} →
+                {t('next')} <Icon name="arrowRight" size={16} />
               </button>
             </div>
           )}

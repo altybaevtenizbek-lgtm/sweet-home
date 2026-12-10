@@ -26,10 +26,7 @@ export const DEMO_IMAGES = {
   c10: U('1464652149449-f3b8538144aa')
 }
 
-export const CATEGORIES = ['birthday', 'wedding', 'chocolate', 'fruit', 'cupcake']
-export const DRINK_CATEGORIES = ['coffee', 'bubble']
-export const ALL_CATEGORIES = [...CATEGORIES, ...DRINK_CATEGORIES]
-export const isDrink = (cake) => DRINK_CATEGORIES.includes(cake?.category)
+export const CATEGORIES = ['birthday', 'wedding', 'chocolate', 'fruit', 'cupcake', 'coffee']
 
 export const SEED_CAKES = [
   c('c1', 'chocolate', 1800, 1.5, '🍫',
@@ -61,67 +58,34 @@ export const SEED_CAKES = [
     ['Классикалык кызыл бархат, сыр крем менен.', 'Классический красный бархат с сырным кремом.', 'Classic red velvet with cream cheese frosting.']),
   c('c10', 'cupcake', 1100, 0.5, '🍬',
     ['Макарон жыйнагы', 'Набор макарон', 'Macaron Box'],
-    ['12 даана түрдүү макарон.', '12 макарон разных вкусов.', '12 macarons in assorted flavors.']),
-  c('c11', 'birthday', 2300, 2, '❤️', ['Кызыл бархат мөмөлөр менен', 'Красный бархат с ягодами', 'Red Velvet with Berries'], ['Сыр крем жана жаңы мөмөлөр.', 'Сырный крем и свежие ягоды.', 'Cream cheese frosting with fresh berries.']),
-  c('c12', 'birthday', 2400, 2.2, '🫐', ['Кызыл бархат черника менен', 'Красный бархат с голубикой', 'Red Velvet Blueberry'], ['Черника жана жумшак крем.', 'Голубика и нежный крем.', 'Blueberries and soft cream.']),
-  c('c13', 'fruit', 1900, 1.4, '🍰', ['Классикалык чизкейк', 'Классический чизкейк', 'Classic Cheesecake'], ['Мөмө соусу менен жумшак чизкейк.', 'Нежный чизкейк с ягодным соусом.', 'Creamy cheesecake with berry sauce.']),
-  c('c14', 'fruit', 2100, 1.4, '🧀', ['Баск чизкейги', 'Баскский чизкейк', 'Basque Cheesecake'], ['Күйгөн кабыгы бар кремдүү чизкейк.', 'Кремовый чизкейк с карамельной корочкой.', 'Creamy cheesecake with a caramelized crust.']),
-  c('c15', 'fruit', 2000, 1.4, '🍓', ['Кулпунай-черника чизкейк', 'Чизкейк клубника-черника', 'Strawberry Blueberry Cheesecake'], ['Кулпунай жана черника менен.', 'С клубникой и голубикой.', 'Topped with strawberries and blueberries.']),
-  c('c16', 'fruit', 2200, 1.3, '🍵', ['Матча чизкейк', 'Чизкейк матча', 'Matcha Cheesecake'], ['Жапон матча чайы менен.', 'С японским чаем матча.', 'Made with Japanese matcha tea.']),
-  c('c17', 'chocolate', 1700, 1.2, '☕', ['Тирамису', 'Тирамису', 'Tiramisu'], ['Кофе жана маскарпоне крем.', 'Кофе и крем маскарпоне.', 'Coffee and mascarpone cream.']),
-  c('c18', 'chocolate', 1800, 1.2, '🍫', ['Какао тирамису', 'Тирамису с какао', 'Cocoa Tiramisu'], ['Какао менен себилген тирамису.', 'Тирамису с какао-присыпкой.', 'Tiramisu dusted with cocoa.']),
-  c('c19', 'chocolate', 1900, 1.3, '🌿', ['Тирамису жалбыз менен', 'Тирамису с мятой', 'Tiramisu with Mint'], ['Жалбыз жана какао менен.', 'С мятой и какао.', 'Garnished with mint and cocoa.']),
-  c('c20', 'birthday', 1700, 1.6, '🥕', ['Сабиз торту', 'Морковный торт', 'Carrot Cake'], ['Жаңгак жана сыр крем менен.', 'С орехами и сырным кремом.', 'With walnuts and cream cheese frosting.']),
-  c('c21', 'birthday', 1800, 1.6, '🥕', ['Сабиз торту крем менен', 'Морковный торт с кремом', 'Creamy Carrot Cake'], ['Дарчын жана жумшак крем.', 'Корица и нежный крем.', 'Cinnamon and soft cream.']),
-  c('c22', 'birthday', 1900, 1.7, '🥛', ['Үй сабиз торту', 'Домашний морковный торт', 'Homemade Carrot Cake'], ['Үйдөгүдөй даам, сүт менен жакшы.', 'Домашний вкус, хорош с молоком.', 'Homestyle, great with a glass of milk.']),
-  c('c23', 'fruit', 1500, 1.2, '🍋', ['Лимон торту', 'Лимонный торт', 'Lemon Cake'], ['Лимон жана ширелүү бисквит.', 'Лимон и сочный бисквит.', 'Zesty lemon with moist sponge.']),
-  c('c24', 'fruit', 1600, 1.3, '🍋', ['Лимон глазурь менен', 'Лимонный торт с глазурью', 'Lemon Drizzle Cake'], ['Лимон глазурь жана кесимдер.', 'Лимонная глазурь и дольки.', 'Lemon icing with fresh slices.']),
-  c('c25', 'fruit', 1500, 1.2, '🍵', ['Лимон кекси чай менен', 'Лимонный кекс к чаю', 'Lemon Tea Cake'], ['Порошок кант менен, чайга ылайык.', 'С сахарной пудрой, к чаю.', 'Powdered sugar, perfect with tea.']),
-  c('c26', 'chocolate', 2000, 1.8, '🍓', ['Шоколад торту мөмө менен', 'Шоколадный торт с ягодами', 'Chocolate Berry Cake'], ['Кулпунай жана черника менен.', 'С клубникой и голубикой.', 'Topped with strawberries and blueberries.']),
-  c('c27', 'chocolate', 1900, 1.6, '🌰', ['Шоколад-жаңгак торту', 'Шоколадно-ореховый торт', 'Chocolate Nut Cake'], ['Жаңгак жана физалис менен.', 'С орехами и физалисом.', 'With nuts and physalis.']),
-  c('c28', 'chocolate', 2100, 1.8, '🍫', ['Шоколад жемиш менен', 'Шоколадный с фруктами', 'Chocolate Fruit Cake'], ['Жемиш жана жумшак крем.', 'Фрукты и нежный крем.', 'Fresh fruit and soft cream.']),
-  c('c29', 'chocolate', 2300, 2, '🍒', ['Малина шоколад торту', 'Малиновый шоколадный', 'Raspberry Chocolate Cake'], ['Малина жана тыгыз шоколад.', 'Малина и плотный шоколад.', 'Raspberries on rich chocolate.']),
-  c('c30', 'chocolate', 800, 0.3, '🌋', ['Шоколад лава', 'Шоколадная лава', 'Chocolate Lava'], ['Ичи жумшак эриген шоколад.', 'С жидкой шоколадной серединой.', 'With a molten chocolate center.']),
-  c('c31', 'wedding', 2500, 2, '🤍', ['Ванил торту', 'Ванильный торт', 'Vanilla Cake'], ['Ванил бисквит жана крем.', 'Ванильный бисквит и крем.', 'Vanilla sponge with silky cream.']),
-  c('c32', 'birthday', 2000, 1.8, '🎉', ['Конфетти торту', 'Торт с конфетти', 'Sprinkle Cake'], ['Түстүү шоколад чачкан торт.', 'С разноцветной посыпкой.', 'Colorful sprinkles on top.']),
-  c('c33', 'cupcake', 1000, 0.6, '🧁', ['Ванил капкейк', 'Ванильные капкейки', 'Vanilla Cupcakes'], ['Ванил крем менен 6 даана.', '6 шт. с ванильным кремом.', '6 pcs with vanilla frosting.']),
-  c('c34', 'cupcake', 1100, 0.6, '🧁', ['Шоколад капкейк', 'Шоколадные капкейки', 'Chocolate Cupcakes'], ['Шоколад жана ванил крем.', 'Шоколад и ванильный крем.', 'Chocolate with vanilla frosting.']),
-  c('c35', 'cupcake', 1200, 0.5, '🍬', ['Макарон куту', 'Коробка макарон', 'Macaron Gift Box'], ['Белекке даяр куту.', 'Подарочная коробка.', 'A ready-to-gift box.']),
-  c('c36', 'cupcake', 1300, 0.5, '🎁', ['Макарон жыйнагы Люкс', 'Макарон Люкс', 'Macaron Deluxe'], ['Түрдүү даам, гүл менен.', 'Ассорти вкусов.', 'Assorted flavors, floral box.']),
-  c('c37', 'cupcake', 1100, 0.4, '🍬', ['Түстүү макарон', 'Цветные макарон', 'Colorful Macarons'], ['Жарык түстөгү макарон.', 'Яркие макарон.', 'Bright pastel macarons.']),
-  c('c38', 'cupcake', 700, 0.4, '🍩', ['Глазурдуу пончик', 'Глазированные пончики', 'Glazed Donuts'], ['3 даана жумшак пончик.', '3 мягких пончика.', '3 soft glazed donuts.']),
-  c('c39', 'cupcake', 800, 0.4, '🍩', ['Түстүү пончик', 'Цветные пончики', 'Sprinkle Donuts'], ['Түстүү чачкы менен.', 'С цветной посыпкой.', 'With colorful sprinkles.']),
-  c('c40', 'cupcake', 1500, 0.8, '📦', ['Пончик куту (6)', 'Коробка пончиков (6)', 'Donut Box (6)'], ['6 даана ассорти.', 'Ассорти из 6 штук.', 'Assorted box of 6.'])
+    ['12 даана түрдүү макарон.', '12 макарон разных вкусов.', '12 macarons in assorted flavors.'])
 ]
 
-
-// Суусундуктар (кофе жана bubble tea). Сүрөтү жок болсо, эмодзи көрүнөт: сүрөттү админ панелден кошо аласыз.
-const d = (id, category, price, emoji, n, ds) => c(id, category, price, 0.3, emoji, n, ds)
+// Кофе (баасын жана сүрөттөрдү админ панелден өзгөртсө болот). Салмагы = көлөмү, литр менен.
 export const SEED_DRINKS = [
-  d('d1', 'coffee', 90, '☕', ['Эспрессо', 'Эспрессо', 'Espresso'], ['Күчтүү жана жыпар жыттуу кофе.', 'Крепкий ароматный кофе.', 'Strong and aromatic shot of coffee.']),
-  d('d2', 'coffee', 110, '☕', ['Американо', 'Американо', 'Americano'], ['Эспрессо ысык суу менен.', 'Эспрессо с горячей водой.', 'Espresso with hot water.']),
-  d('d3', 'coffee', 140, '☕', ['Капучино', 'Капучино', 'Cappuccino'], ['Эспрессо жана сүт көбүгү.', 'Эспрессо и молочная пенка.', 'Espresso with milk foam.']),
-  d('d4', 'coffee', 150, '🥛', ['Латте', 'Латте', 'Latte'], ['Жумшак кофе, сүт менен.', 'Мягкий кофе с молоком.', 'Smooth coffee with steamed milk.']),
-  d('d5', 'coffee', 160, '🍫', ['Мокко', 'Мокко', 'Mocha'], ['Кофе, шоколад жана сүт.', 'Кофе, шоколад и молоко.', 'Coffee with chocolate and milk.']),
-  d('d6', 'bubble', 180, '🧋', ['Классикалык сүт чай', 'Классический молочный чай', 'Classic Milk Tea'], ['Сүт чай жана тапиока шарлары.', 'Молочный чай с шариками тапиоки.', 'Milk tea with tapioca pearls.']),
-  d('d7', 'bubble', 200, '🧋', ['Таро bubble tea', 'Таро bubble tea', 'Taro Bubble Tea'], ['Таро даамы жана тапиока.', 'Вкус таро и тапиока.', 'Creamy taro with tapioca pearls.']),
-  d('d8', 'bubble', 210, '🍵', ['Матча bubble tea', 'Матча bubble tea', 'Matcha Bubble Tea'], ['Жапон матча жана сүт.', 'Японская матча с молоком.', 'Japanese matcha with milk.']),
-  d('d9', 'bubble', 200, '🥭', ['Манго bubble tea', 'Манго bubble tea', 'Mango Bubble Tea'], ['Манго жана тапиока.', 'Манго и тапиока.', 'Fresh mango with tapioca pearls.']),
-  d('d10', 'bubble', 200, '🍓', ['Кулпунай bubble tea', 'Клубничный bubble tea', 'Strawberry Bubble Tea'], ['Кулпунай жана тапиока.', 'Клубника и тапиока.', 'Strawberry with tapioca pearls.'])
+  c('d1', 'coffee', 120, 0.04, '', ['Эспрессо', 'Эспрессо', 'Espresso'],
+    ['Күчтүү, тунук даам, бир жолку порция.', 'Насыщенный, чистый вкус, одна порция.', 'Rich, concentrated single shot.']),
+  c('d2', 'coffee', 140, 0.25, '', ['Американо', 'Американо', 'Americano'],
+    ['Эспрессо ысык суу менен, жеңил даам.', 'Эспрессо с горячей водой, мягкий вкус.', 'Espresso with hot water, smooth and light.']),
+  c('d3', 'coffee', 180, 0.25, '', ['Капучино', 'Капучино', 'Cappuccino'],
+    ['Эспрессо, сүт жана калың көбүк.', 'Эспрессо, молоко и плотная пенка.', 'Espresso with steamed milk and thick foam.']),
+  c('d4', 'coffee', 190, 0.3, '', ['Латте', 'Латте', 'Latte'],
+    ['Жумшак сүттүү кофе, жеңил көбүк.', 'Нежный молочный кофе с лёгкой пенкой.', 'Smooth milky coffee with light foam.']),
+  c('d5', 'coffee', 200, 0.18, '', ['Флэт уайт', 'Флэт уайт', 'Flat White'],
+    ['Эки эспрессо жана бархат сүт.', 'Двойной эспрессо и бархатное молоко.', 'Double espresso with velvety milk.']),
+  c('d6', 'coffee', 220, 0.3, '', ['Раф', 'Раф', 'Raf'],
+    ['Каймак жана ванилдүү кант менен.', 'Со сливками и ванильным сахаром.', 'Made with cream and vanilla sugar.']),
+  c('d7', 'coffee', 210, 0.3, '', ['Мокко', 'Мокка', 'Mocha'],
+    ['Эспрессо, шоколад жана сүт.', 'Эспрессо, шоколад и молоко.', 'Espresso with chocolate and milk.']),
+  c('d8', 'coffee', 160, 0.1, '', ['Макиато', 'Макиато', 'Macchiato'],
+    ['Эспрессо, үстүндө сүт көбүгү.', 'Эспрессо с каплей молочной пенки.', 'Espresso marked with milk foam.']),
+  c('d9', 'coffee', 170, 0.15, '', ['Кортадо', 'Кортадо', 'Cortado'],
+    ['Эспрессо менен сүттүн тең салмагы.', 'Баланс эспрессо и тёплого молока.', 'Equal parts espresso and warm milk.']),
+  c('d10', 'coffee', 210, 0.35, '', ['Айс латте', 'Айс латте', 'Iced Latte'],
+    ['Муздак сүт жана эспрессо, муз менен.', 'Холодное молоко и эспрессо со льдом.', 'Chilled milk and espresso over ice.'])
 ]
+
 SEED_CAKES.push(...SEED_DRINKS)
-
-// Pexels (акысыз лицензия)
-const P = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`
-const PEXELS = [6133313, 6363069, 1126359, 6205868, 4722018, 1860209, 31813658, 27305272, 14766327, 2612373,
-  5742606, 34952091, 40915800, 40987129, 33898989, 4252560, 14945388, 3913295, 10311447, 36183207,
-  4110001, 10891157, 306070, 1546892, 239325, 1346345, 239581, 37220991, 22679361, 34491951]
-PEXELS.forEach((pid, i) => { DEMO_IMAGES['c' + (i + 11)] = P(pid) })
-
-// Суусундуктар: Pexels (акысыз лицензия). Калгандарына сүрөттү админ панелден кошосуз.
-DEMO_IMAGES.d3 = P(4376213) // капучино
-DEMO_IMAGES.d4 = P(4376210) // латте
-DEMO_IMAGES.d6 = P(9090072) // bubble tea
 
 SEED_CAKES.forEach((x) => { x.image = DEMO_IMAGES[x.id] || '' })
 

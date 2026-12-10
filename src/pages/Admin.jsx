@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLang, LANGS } from '../i18n.jsx'
 import * as api from '../api.js'
-import { ALL_CATEGORIES, DEMO_IMAGES } from '../data/seed.js'
+import { CATEGORIES, DEMO_IMAGES } from '../data/seed.js'
 import Stats from '../components/Stats.jsx'
 import { uploadImage, cloudinaryEnabled } from '../services/cloudinary.js'
 
@@ -68,7 +68,7 @@ function CakeForm({ initial, onSave, onClose }) {
         </div>
         <div className="row">
           <select className="input" value={f.category} onChange={set('category')}>
-            {ALL_CATEGORIES.map((c) => <option key={c} value={c}>{t(`cat_${c}`)}</option>)}
+            {CATEGORIES.map((c) => <option key={c} value={c}>{t(`cat_${c}`)}</option>)}
           </select>
           <input className="input" placeholder="Emoji" value={f.emoji} onChange={set('emoji')} />
         </div>
@@ -150,7 +150,12 @@ export default function Admin() {
                 {t('refresh_photos')}
               </button>
             )}
-            {cakes.length < 40 && (
+            {!cakes.some((c) => c.category === 'coffee') && (
+              <button className="btn ghost" onClick={async () => { await api.seedDrinks(); load() }}>
+                {t('seed_drinks')}
+              </button>
+            )}
+            {cakes.length === 0 && (
               <button className="btn ghost" onClick={async () => { await api.seedDemo(); load() }}>
                 {t('seed_demo')}
               </button>

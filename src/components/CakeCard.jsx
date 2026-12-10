@@ -2,17 +2,19 @@ import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { useLang } from '../i18n.jsx'
 import Stars from './Stars.jsx'
-import Icon, { catIcon } from './Icons.jsx'
+import Icon from './Icon.jsx'
+import { DEMO_IMAGES } from '../data/seed.js'
 
 export function CakeImage({ cake, big }) {
+  const src = cake.image || DEMO_IMAGES[cake.id]
   return (
-    <div className={`cake-img cat-${cake.category} ${big ? 'big' : ''}`}>
-      {cake.image ? <img src={cake.image} alt="" loading="lazy" /> : <Icon name={catIcon(cake.category)} size={big ? 96 : 44} />}
+    <div className={`cake-img ${big ? 'big' : ''}`}>
+      {src ? <img src={src} alt="" loading="lazy" /> : <Icon name={cake.category === 'coffee' ? 'cup' : 'cake'} size={big ? 72 : 44} />}
     </div>
   )
 }
 
-export default function CakeCard({ cake, rating }) {
+export default function CakeCard({ cake, rating, badge }) {
   const { t, loc } = useLang()
   const { favs, toggleFav, addToCart, cart, notify } = useApp()
   const isFav = favs.includes(cake.id)
@@ -30,6 +32,7 @@ export default function CakeCard({ cake, rating }) {
       >
         <Icon name="heart" size={18} fill={isFav} />
       </button>
+      {badge && <span className="card-badge">{badge}</span>}
       <div className="card-body">
         <Link to={`/cake/${cake.id}`} className="card-title">
           {loc(cake.name)}
@@ -47,6 +50,7 @@ export default function CakeCard({ cake, rating }) {
             }}
           >
             {inCart ? t('in_cart') : t('add_cart')}
+            {!inCart && <Icon name="arrow" size={16} />}
           </button>
         </div>
       </div>

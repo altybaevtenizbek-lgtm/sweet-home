@@ -1,3 +1,4 @@
+import Icon from '../components/Icon.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
@@ -5,7 +6,6 @@ import { useApp } from '../context/AppContext.jsx'
 import * as api from '../api.js'
 import { useCartItems } from './Cart.jsx'
 import { notifyOrder } from '../services/telegram.js'
-import Icon from '../components/Icons.jsx'
 
 export default function Checkout() {
   const { t } = useLang()
@@ -29,7 +29,7 @@ export default function Checkout() {
   if (done)
     return (
       <div className="container page center">
-        <div className="success-ico"><Icon name="check" size={40} /></div>
+        <div className="done-ico"><Icon name="check" size={34} /></div>
         <h1>{t('order_ok')}</h1>
         <p className="muted">{t('order_ok_text')}</p>
         <Link className="btn" to={user ? '/profile' : '/'}>OK</Link>

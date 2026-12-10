@@ -1,7 +1,7 @@
 // Убактылуу "API" — маалымат браузердин localStorage'ында сакталат.
 // Бардык функциялар async, ошондуктан кийин Firebase/Supabase/өз серверине
 // которгондо бул файлды гана алмаштырсаңыз жетет.
-import { SEED_CAKES, SEED_REVIEWS } from './data/seed.js'
+import { SEED_CAKES, SEED_DRINKS, SEED_REVIEWS } from './data/seed.js'
 
 const K = {
   cakes: 'sh_cakes',
@@ -137,11 +137,14 @@ export function onAuthChange(cb) {
   return () => {}
 }
 
-export async function seedDemo() {
-  const have = new Set((read(K.cakes, []) || []).map((c) => c.id))
-  write(K.cakes, [...(read(K.cakes, []) || []), ...SEED_CAKES.filter((c) => !have.has(c.id))])
+export async function seedDrinks() {
+  const cur = read(K.cakes, [])
+  const have = new Set(cur.map((c) => c.id))
+  write(K.cakes, [...cur, ...SEED_DRINKS.filter((d) => !have.has(d.id))])
   return true
 }
 
-export const getAllReviews = () =>
-  wait(read(K.reviews, []).slice().sort((a, b) => b.createdAt - a.createdAt), 150)
+export async function seedDemo() {
+  write(K.cakes, SEED_CAKES)
+  return true
+}

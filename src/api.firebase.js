@@ -6,7 +6,7 @@ import {
   signOut, updateProfile, onAuthStateChanged
 } from 'firebase/auth'
 import { auth, db, googleProvider } from './firebase.js'
-import { SEED_CAKES } from './data/seed.js'
+import { SEED_CAKES, SEED_DRINKS } from './data/seed.js'
 
 const withId = (d) => ({ ...d.data(), id: d.id })
 
@@ -52,11 +52,19 @@ export async function deleteCake(id) {
   return true
 }
 
+// Кофени гана кошот (бар болгон тортторго тийбейт)
+export async function seedDrinks() {
+  for (const c of SEED_DRINKS) {
+    const ref = doc(db, 'cakes', c.id)
+    if (!(await getDoc(ref)).exists()) await setDoc(ref, c)
+  }
+  return true
+}
+
 // Демо тортторду базага жүктөйт (админ гана жасай алат)
 export async function seedDemo() {
-  const have = new Set((await getDocs(collection(db, 'cakes'))).docs.map((d) => d.id))
   for (const c of SEED_CAKES) {
-    if (!have.has(c.id)) await setDoc(doc(db, 'cakes', c.id), c)
+    await setDoc(doc(db, 'cakes', c.id), c)
   }
   return true
 }
@@ -164,9 +172,4 @@ export function onAuthChange(cb) {
       cb({ id: u.uid, name: u.displayName || u.email, email: u.email, role: 'user' })
     }
   })
-}
-
-export async function getAllReviews() {
-  const snap = await getDocs(collection(db, 'reviews'))
-  return snap.docs.map(withId).sort((a, b) => b.createdAt - a.createdAt)
 }

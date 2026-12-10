@@ -1,39 +1,36 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import { BRAND, PHONE, TELEGRAM } from '../config.js'
-import Icon from './Icons.jsx'
+import Icon from './Icon.jsx'
 
 export default function Footer() {
   const { t } = useLang()
-  const pages = [
-    ['/about', t('nav_about')],
-    ['/menu', t('nav_menu')],
-    ['/reviews', t('nav_reviews')],
-    ['/custom', t('nav_custom')],
-    ['/delivery', t('nav_delivery')],
-    ['/gallery', t('nav_gallery')],
-    ['/faq', t('nav_faq')],
-    ['/contact', t('contact')]
-  ]
+  const tel = `tel:${PHONE.replace(/\s/g, '')}`
   return (
     <footer className="footer">
-      <div className="container footer-in">
-        <div>
-          <div className="logo"><Icon name="cake" size={22} /> {BRAND}</div>
+      <div className="container footer-grid">
+        <div className="footer-brand">
+          <div className="logo">{BRAND}</div>
           <p className="muted">{t('footer_text')}</p>
-        </div>
-        <div>
-          <strong>{t('explore')}</strong>
-          <div className="footer-links">
-            {pages.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
+          <div className="social">
+            <a href={tel} aria-label="phone"><Icon name="phone" size={18} /></a>
+            <a href={TELEGRAM} target="_blank" rel="noreferrer" aria-label="Telegram"><Icon name="send" size={18} /></a>
           </div>
         </div>
-        <div>
-          <strong>{t('contact')}</strong>
-          <p><a href={`tel:${PHONE.replace(/\s/g, '')}`}>{PHONE}</a></p>
-          <p><a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram</a></p>
+        <div className="footer-col">
+          <h4>{t('footer_nav')}</h4>
+          <Link to="/catalog">{t('nav_catalog')}</Link>
+          <Link to="/favorites">{t('nav_favorites')}</Link>
+          <Link to="/cart">{t('cart')}</Link>
+        </div>
+        <div className="footer-col">
+          <h4>{t('contact')}</h4>
+          <a href={tel}>{PHONE}</a>
+          <a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram</a>
+          <span className="muted">{t('footer_hours')}</span>
         </div>
       </div>
+      <div className="footer-mark" aria-hidden="true">{BRAND}</div>
       <div className="container muted small copy">© {new Date().getFullYear()} {BRAND}</div>
     </footer>
   )

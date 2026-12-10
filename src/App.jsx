@@ -8,15 +8,6 @@ import { useLang } from './i18n.jsx'
 import Home from './pages/Home.jsx'
 import Catalog from './pages/Catalog.jsx'
 import CakeDetail from './pages/CakeDetail.jsx'
-import Drinks from './pages/Drinks.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
-import Faq from './pages/Faq.jsx'
-import Gallery from './pages/Gallery.jsx'
-import MenuList from './pages/MenuList.jsx'
-import Reviews from './pages/Reviews.jsx'
-import Delivery from './pages/Delivery.jsx'
-import Custom from './pages/Custom.jsx'
 import Cart from './pages/Cart.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Favorites from './pages/Favorites.jsx'
@@ -64,15 +55,6 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalog" element={<Catalog />} />
-            <Route path="/drinks" element={<Drinks />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/faq" element={<Faq />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/menu" element={<MenuList />} />
-            <Route path="/reviews" element={<Reviews />} />
-            <Route path="/delivery" element={<Delivery />} />
-            <Route path="/custom" element={<Custom />} />
             <Route path="/cake/:id" element={<CakeDetail />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />

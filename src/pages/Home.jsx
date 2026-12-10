@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import * as api from '../api.js'
 import CakeCard, { SkeletonGrid } from '../components/CakeCard.jsx'
-import { isDrink, DEMO_IMAGES } from '../data/seed.js'
-import Icon from '../components/Icons.jsx'
+import Icon from '../components/Icon.jsx'
+import { DEMO_IMAGES } from '../data/seed.js'
+import { BRAND } from '../config.js'
 
 export default function Home() {
   const { t } = useLang()
@@ -14,7 +15,7 @@ export default function Home() {
   useEffect(() => {
     Promise.all([api.getCakes(), api.getRatings()]).then(([list, r]) => {
       setRatings(r)
-      setCakes(list.filter((c) => !isDrink(c)))
+      setCakes(list)
     }).catch(() => setCakes([]))
   }, [])
 
@@ -26,23 +27,30 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="container hero-in">
-          <div>
+          <div className="hero-text">
+            <span className="pill">{t('hero_tag')}</span>
             <h1>{t('hero_title')}</h1>
             <p>{t('hero_text')}</p>
-            <Link to="/catalog" className="btn big">{t('hero_btn')} <Icon name="arrowRight" size={18} /></Link>
+            <div className="row">
+              <Link to="/catalog" className="btn big">{t('hero_btn')} <Icon name="right" size={18} /></Link>
+              <Link to="/favorites" className="text-link">{t('nav_favorites')} <Icon name="arrow" size={14} /></Link>
+            </div>
           </div>
-          <div className="hero-art" aria-hidden="true"><img src={DEMO_IMAGES.c1} alt="" /></div>
+          <div className="hero-photo">
+            <img src={DEMO_IMAGES.c9} alt="" />
+            <div className="hero-seal">{BRAND}</div>
+          </div>
         </div>
       </section>
 
       <section className="container page">
         <div className="section-head">
           <h2>{t('popular')}</h2>
-          <Link to="/catalog">{t('view_all')} <Icon name="arrowRight" size={16} /></Link>
+          <Link to="/catalog">{t('view_all')} →</Link>
         </div>
         {popular ? (
           <div className="grid">
-            {popular.map((c) => <CakeCard key={c.id} cake={c} rating={ratings[c.id]} />)}
+            {popular.map((c, i) => <CakeCard key={c.id} cake={c} rating={ratings[c.id]} badge={i === 0 ? t('badge_top') : null} />)}
           </div>
         ) : (
           <SkeletonGrid n={4} />
@@ -54,7 +62,7 @@ export default function Home() {
         <div className="features">
           {[1, 2, 3].map((n) => (
             <div className="feature" key={n}>
-              <div className="feature-ico"><Icon name={['flame', 'leaf', 'truck'][n - 1]} size={34} /></div>
+              <div className="feature-ico"><Icon name={['flame', 'leaf', 'truck'][n - 1]} size={24} /></div>
               <h3>{t(`why${n}_t`)}</h3>
               <p className="muted">{t(`why${n}_d`)}</p>
             </div>
